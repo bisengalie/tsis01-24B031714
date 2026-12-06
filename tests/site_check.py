@@ -35,21 +35,25 @@ with sync_playwright() as p:
 
     # T-01 / T-02 / T-03 language switching
     title_en = page.title(); h_en = page.inner_text("h1")
+    snap = "()=>[...document.querySelectorAll('[data-i18n]')].map(e=>e.textContent.trim())"
+    en_texts = page.evaluate(snap)
     page.click('[data-testid="lang-kk"]')
+    kk_texts = page.evaluate(snap)
+    same = [a for a, b in zip(en_texts, kk_texts) if a == b and re.search('[A-Za-z]{4,}', a) and not re.search('KBTU|GitHub|NEURIX|Fenix|Smart Campus|@|Data Mining|vibe', a)]
     lang = page.get_attribute("html", "lang"); title_kk = page.title()
     nav_kk = page.inner_text("nav")
-    rec("T-01", lang == "kk" and title_kk != title_en and re.search("[әғқңөұүһі]", page.inner_text("body")) is not None,
-        f"html lang={lang}; title='{title_kk}'")
+    rec("T-01", not same and lang == "kk" and title_kk != title_en and re.search("[әғқңөұүһі]", page.inner_text("body")) is not None,
+        f"html lang={lang}; title='{title_kk}'; {len(kk_texts)} texts, unchanged English: {same[:3]}")
     page.screenshot(path=str(EV / "t01_kk_desktop.png"))
     page.click('[data-testid="lang-ru"]')
     lang = page.get_attribute("html", "lang"); title_ru = page.title()
     rec("T-02", lang == "ru" and title_ru not in (title_en, title_kk) and re.search("[а-я]", page.inner_text("main")) is not None,
         f"html lang={lang}; title='{title_ru}'")
     page.screenshot(path=str(EV / "t02_ru_desktop.png"))
-    langs = []
+    langs = []; pressed = "true"
     for l in ["en", "kk", "ru"]:
         page.click(f'[data-testid="lang-{l}"]'); langs.append(page.get_attribute("html", "lang"))
-        pressed = page.get_attribute(f'[data-testid="lang-{l}"]', "aria-pressed")
+        pressed = "true" if page.get_attribute(f'[data-testid="lang-{l}"]', "aria-pressed") == "true" and pressed == "true" else "false"
     rec("T-03", langs == ["en", "kk", "ru"] and pressed == "true", f"lang sequence {langs}; aria-pressed={pressed}")
 
     # T-04 education
@@ -68,7 +72,7 @@ with sync_playwright() as p:
     need = ["intro","education","subjects","activities","projects","plans","contact","privacy"]
     rec("T-14", all(s in secs for s in need), f"sections: {secs}")
     # T-15 meta
-    meta = page.evaluate("""()=>({cs:!!document.querySelector('meta[charset]')&&document.querySelector('meta[charset]').getAttribute('charset').toLowerCase(),vp:!!document.querySelector('meta[name=viewport]'),t:document.title})""")
+    meta = page.evaluate("""()=>({cs:!!document.querySelector('meta[charset]')&&document.querySelector('meta[charset]').getAttribute('charset').toLowerCase(),vp:(document.querySelector('meta[name=viewport]')||{content:''}).content.includes('width=device-width'),t:document.title})""")
     rec("T-15", meta["cs"] == "utf-8" and meta["vp"] and len(meta["t"]) > 5, json.dumps(meta, ensure_ascii=False))
     # T-09 contact
     con = page.inner_html('[data-section="contact"]')
@@ -129,9 +133,10 @@ with sync_playwright() as p:
     exp_closed = mp.get_attribute('[data-testid="menu"]', "aria-expanded")
     top = mp.evaluate("Math.round(document.querySelector('[data-section=\"projects\"]').getBoundingClientRect().top)")
     rec("T-08", exp_open == "true" and exp_closed == "false" and -5 < top < 200, f"aria-expanded open={exp_open} after click={exp_closed}; projects top={top}px")
+    hs = {}
     for l in ("kk","en"):
-        mp.click(f'[data-testid="lang-{l}"]')
-    rec("T-18", mp.get_attribute("html","lang")=="en" and not hscroll(mp), "kk and en at 375px: no horizontal scroll")
+        mp.click(f'[data-testid="lang-{l}"]'); hs[l] = hscroll(mp)
+    rec("T-18", mp.get_attribute("html","lang")=="en" and not any(hs.values()), f"375px horizontal scroll per language: {hs}")
     mp.click('[data-testid="lang-kk"]'); mp.screenshot(path=str(EV / "mobile_kk_full.png"), full_page=True)
     m.close()
     w = []
