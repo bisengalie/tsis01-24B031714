@@ -22,8 +22,8 @@ labels, and the reveal animation really hid content in print. I rejected the sug
 because it is a deliberate design decision for visitors without JavaScript, and I only partly applied the security-header
 advice, because HSTS on a shared free-hosting certificate I do not control could lock visitors out. After uploading to InfinityFree I tested the
 live HTTPS site on my phone (M-01…M-05, all passed) and found one real deployment bug: I had created the folders as
-`Css` and `Js`, and because the server is case-sensitive the page loaded without styles until I renamed them. I did not manage
-to repeat the test with a second person before the deadline.
+`Css` and `Js`, and because the server is case-sensitive the page loaded without styles until I renamed them. My brother then
+repeated the checks on his own phone and found no further problems.
 
 ## Remaining limitations
 - The site is one long page, so each language does not have its own URL, which is not ideal for search engines.

@@ -33,7 +33,7 @@ phone by the author and **at least one other person**.
 **Result (6 Dec 2026, after upload):** the author executed M-01 … M-05 on an iPhone against https://yerassyl.free.nf — all PASS
 (rows M-01 … M-05 in `tests.csv`). One deployment defect was found and fixed (D-01: folders uploaded as `Css`/`Js`;
 the server is case-sensitive, so styles were not loaded; renamed to `css`/`js`).
-**Limitation:** the session with a second person was not completed before the deadline, so no second-tester results are claimed.
+**Second person:** the author's brother then repeated the checks himself on his own phone (rows M-06 … M-09) – all PASS, no new defects reported.
 
 ## Defects and corrections
 | Defect | Found by | Correction | Evidence |
