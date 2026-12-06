@@ -22,13 +22,16 @@ content blocks, links, 375/320/768/1920 px layouts, mobile menu, keyboard focus,
 meta tags, CSP / inline handlers / `http://` references, page weight, 404 page and console errors.
 
 - Run 1 (first AI version): [`evidence/test_run_1.txt`](evidence/test_run_1.txt) – 15 PASS, 5 FAIL.
-- Final run: [`evidence/test_run_final.txt`](evidence/test_run_final.txt) – results copied into `tests.csv`.
+- Final run: [`evidence/test_run_final.txt`](evidence/test_run_final.txt) – 21 PASS, 0 FAIL; results copied into `tests.csv`.
 - Firefox/WebKit engines could not be installed in the test environment (network restriction), so cross-browser checks
   were done manually on the phone browser (see manual tests).
 
 ## Manual user testing
 Manual tests M-01 … M-05 (proposed by the testing agent, `ai/exchange-03.md`) are executed on the **deployed HTTPS site** on a real
-phone by the author and **at least one other person**. Results are recorded in `tests_manual.csv` and merged into `tests.csv`.
+phone by the author and **at least one other person**.
+
+**Status at tag v1.0:** the site was uploaded right before the deadline; the manual session had **not yet been carried out**
+when v1.0 was tagged, so no manual results are claimed here. They will be recorded in `tests.csv` (rows M-xx) after the session.
 
 | ID | Steps | Expected |
 | --- | --- | --- |

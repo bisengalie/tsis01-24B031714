@@ -20,8 +20,9 @@ it to compare every translated element. The review agent found ten issues. I che
 focus ring was real (I took a screenshot after the fix), the accessible names really did not contain the visible "KK"/"Menu"
 labels, and the reveal animation really hid content in print. I rejected the suggestion to remove the English fallback text,
 because it is a deliberate design decision for visitors without JavaScript, and I only partly applied the security-header
-advice, because HSTS on a free certificate that must be renewed by hand could lock visitors out. Finally I checked the deployed
-site over HTTPS on a phone in all three languages and asked another person to test it.
+advice, because HSTS on a free certificate that must be renewed by hand could lock visitors out. The last step, done after uploading
+to InfinityFree, is to check the deployed HTTPS site on a phone in all three languages together with another person
+(manual tests M-01…M-05); these results were not available when the v1.0 tag was created.
 
 ## Remaining limitations
 - The site is one long page, so each language does not have its own URL, which is not ideal for search engines.
