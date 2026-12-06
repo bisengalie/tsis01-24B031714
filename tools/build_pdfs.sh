@@ -18,7 +18,7 @@ python3 tools/csv2md.py docs/tests.csv > "$TMP/tests.md"
 {
   echo "---"; echo "title: \"TSIS #01 — AI Evidence\""; echo "subtitle: Bissengali Yerassyl · 24B031714 · exact prompts and complete responses"; echo "---"
   echo "# Initial prompt (docs/evidence/initial_prompt.md)"; echo; echo '```'; cat docs/evidence/initial_prompt.md; echo '```'
-  for f in ai/exchange-*.md; do echo; echo "# $(basename "$f" .md)"; sed -e '1,/^---$/{/^---$/d}' "$f" | sed -e '0,/^---$/s//\n/' | sed 's/^## /## /'; echo; done
+  for f in ai/exchange-*.md; do echo; echo "# $(basename "$f" .md)"; echo; python3 tools/ex2md.py "$f"; echo; done
 } > "$TMP/ai.md"
 CSS=tools/print.css
 for n in report ai; do pandoc "$TMP/$n.md" -s --toc --toc-depth=2 --embed-resources --resource-path=. -c $CSS -o "$TMP/$n.html" --metadata lang=en; done
