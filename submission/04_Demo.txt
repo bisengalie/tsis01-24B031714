@@ -5,5 +5,5 @@ Known limitations:
 - Single page: languages share one URL (no per-language URLs)
 - Without JavaScript only the English fallback is shown
 - HSTS and frame-ancestors headers not set (free InfinityFree hosting); CSP via meta tag
-- Automated tests run in Chrome only; other browsers checked manually
+- Automated tests run in Chrome only; Safari on iPhone checked manually
 - InfinityFree shows a short browser check on the first visit

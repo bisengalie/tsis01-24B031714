@@ -3,7 +3,7 @@
 ## Hosting platforms (all must use HTTPS)
 | Platform | Use | URL | HTTPS |
 | --- | --- | --- | --- |
-| InfinityFree (free plan, free subdomain) | Website hosting | https://yerassyl.free.nf | yes – free SSL certificate |
+| InfinityFree (free plan, free subdomain) | Website hosting | https://yerassyl.free.nf | yes – automatic system-wide SSL for free subdomains |
 | GitHub | Public source repository | https://github.com/bisengalie/tsis01-24B031714 | yes |
 | Claude (Anthropic) | Vibe-coding platform (no public project link) | https://claude.ai | yes |
 
@@ -29,11 +29,12 @@ https://yerassyl.free.nf
 Upload steps: InfinityFree control panel → File Manager → `htdocs` → delete default `index2.html` → upload the files of `src/`
 keeping the folders `css/` and `js/` and the `.htaccess` file → open the HTTPS URL.
 
-After upload, the manual tests M-01 … M-05 (see `04_testing.md`) are executed on the hosted site, in all three languages,
-on desktop and mobile; results are in `tests.csv` (rows M-xx).
+After upload the author executed M-01 … M-05 on an iPhone against the hosted site in all three languages – all PASS;
+defect D-01 (folder name case) was fixed. Results are in `tests.csv`.
 
 ## Hosting limitations
 - InfinityFree shows a short JavaScript browser check ("aes.js") on the first visit; automated tools without JavaScript cannot fetch the page.
-- The free SSL certificate must be renewed manually every 90 days.
+- HTTPS is provided by InfinityFree's automatic shared certificate for free subdomains (no own certificate can be installed).
+- File Manager on the free plan cannot extract zip archives; files were uploaded one by one and folder names are case-sensitive.
 - Custom HTTP headers (HSTS, `frame-ancestors`) are not guaranteed on the free plan; CSP is delivered via meta tag.
 - Daily hit limits and inactive-account suspension apply on the free plan.

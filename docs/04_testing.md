@@ -30,16 +30,10 @@ meta tags, CSP / inline handlers / `http://` references, page weight, 404 page a
 Manual tests M-01 … M-05 (proposed by the testing agent, `ai/exchange-03.md`) are executed on the **deployed HTTPS site** on a real
 phone by the author and **at least one other person**.
 
-**Status at tag v1.0:** the site was uploaded right before the deadline; the manual session had **not yet been carried out**
-when v1.0 was tagged, so no manual results are claimed here. They will be recorded in `tests.csv` (rows M-xx) after the session.
-
-| ID | Steps | Expected |
-| --- | --- | --- |
-| M-01 | Type `http://<site>` in the browser | Redirects to `https://`, padlock, no mixed-content warning |
-| M-02 | Tap KK, RU, EN; choose RU, close browser, reopen | Every heading, menu item, button and tab title changes; Kazakh letters render; reopens in RU |
-| M-03 | Portrait and landscape in each language | No sideways scrolling; menu and language buttons easy to tap |
-| M-04 | Open menu, tap each section link | Page scrolls to section, heading not hidden, menu closes |
-| M-05 | Read Contact; tap email and GitHub links | Contact link + privacy note, no phone/address; links open over HTTPS in new tab |
+**Result (6 Dec 2026, after upload):** the author executed M-01 … M-05 on an iPhone against https://yerassyl.free.nf — all PASS
+(rows M-01 … M-05 in `tests.csv`). One deployment defect was found and fixed (D-01: folders uploaded as `Css`/`Js`;
+the server is case-sensitive, so styles were not loaded; renamed to `css`/`js`).
+**Limitation:** the session with a second person was not completed before the deadline, so no second-tester results are claimed.
 
 ## Defects and corrections
 | Defect | Found by | Correction | Evidence |
@@ -50,6 +44,7 @@ when v1.0 was tagged, so no manual results are claimed here. They will be record
 | Language-button focus ring clipped | review R-01 | `outline-offset:-3px` | `evidence/focus_lang_button.png` |
 | Accessible names did not contain visible label | review R-05 | "KK — Kazakh", "Menu: open navigation" | commit 89b4273 |
 | Content hidden when printing | review R-07 | `@media print` rule | commit 89b4273 |
+| Folders uploaded as `Css`/`Js` – site unstyled on hosting | manual D-01 | renamed to `css`/`js` | tests.csv D-01 |
 | Weak AC-01 test (one letter only) | testing agent, exchange-03 | T-01 compares every `data-i18n` text | final run |
 
 ## HTTPS, input validation, secrets, authentication, failure handling, backup

@@ -20,15 +20,16 @@ it to compare every translated element. The review agent found ten issues. I che
 focus ring was real (I took a screenshot after the fix), the accessible names really did not contain the visible "KK"/"Menu"
 labels, and the reveal animation really hid content in print. I rejected the suggestion to remove the English fallback text,
 because it is a deliberate design decision for visitors without JavaScript, and I only partly applied the security-header
-advice, because HSTS on a free certificate that must be renewed by hand could lock visitors out. The last step, done after uploading
-to InfinityFree, is to check the deployed HTTPS site on a phone in all three languages together with another person
-(manual tests M-01…M-05); these results were not available when the v1.0 tag was created.
+advice, because HSTS on a shared free-hosting certificate I do not control could lock visitors out. After uploading to InfinityFree I tested the
+live HTTPS site on my phone (M-01…M-05, all passed) and found one real deployment bug: I had created the folders as
+`Css` and `Js`, and because the server is case-sensitive the page loaded without styles until I renamed them. I did not manage
+to repeat the test with a second person before the deadline.
 
 ## Remaining limitations
 - The site is one long page, so each language does not have its own URL, which is not ideal for search engines.
 - Without JavaScript only the English version is visible.
 - Security headers such as HSTS and `frame-ancestors` cannot be fully controlled on free InfinityFree hosting; CSP is set by a meta tag.
-- Automated tests ran only in Chrome; Safari and Firefox were checked manually.
+- Automated tests ran only in Chrome; only Safari on iPhone was checked manually (no Firefox check).
 - InfinityFree shows its own browser check on the first visit and may be slower than paid hosting.
 - Kazakh texts were drafted with AI help and reviewed by me, but a native-level editor could still improve the style.
 

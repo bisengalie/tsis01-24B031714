@@ -1,0 +1,7 @@
+test_id,ac_id,category,steps,expected,actual,result,date,evidence,fix
+M-01,,deployed/security (manual iPhone),Type http://yerassyl.free.nf in Safari,Opens over HTTPS with padlock,Opened over HTTPS with padlock (tested by author),PASS,2026-12-06,manual check by author,
+M-02,AC-01,deployed/language (manual iPhone),Tap KK then RU then EN,All texts change; Kazakh letters render,All texts changed; Kazakh letters correct (tested by author),PASS,2026-12-06,manual check by author,
+M-03,AC-09,deployed/language (manual iPhone),Choose RU; close tab; reopen site,Site reopens in Russian,Reopened in Russian (tested by author),PASS,2026-12-06,manual check by author,
+M-04,AC-07,deployed/navigation (manual iPhone),Open Menu and tap a section,Scrolls to section; menu closes,Scrolled to section; menu closed (tested by author),PASS,2026-12-06,manual check by author,
+M-05,AC-08,deployed/privacy (manual iPhone),Read Contact; tap email and GitHub,Email and GitHub shown; no phone/address; GitHub opens over HTTPS,As expected (tested by author),PASS,2026-12-06,manual check by author,
+D-01,,deployment defect (manual),Open site after upload,Styled page,Page unstyled: folders uploaded as Css/Js (case-sensitive server),FAIL,2026-12-06,manual check by author,Renamed folders to css/js; re-checked: page styled
