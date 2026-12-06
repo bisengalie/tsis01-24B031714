@@ -39,12 +39,15 @@
     return Object.prototype.hasOwnProperty.call(table, key) ? table[key] : null;
   }
 
+  var SAFE_ATTRS = ["aria-label", "content", "title", "alt"];
   var menuBtn = document.querySelector('[data-testid="menu"]');
   var header = document.querySelector(".site-header");
 
+  function isMenuOpen() { return !!menuBtn && menuBtn.getAttribute("aria-expanded") === "true"; }
+
   function updateMenuLabel() {
     if (!menuBtn) return;
-    var open = menuBtn.getAttribute("aria-expanded") === "true";
+    var open = isMenuOpen();
     var label = t(open ? "menu_aria_close" : "menu_aria");
     if (label) menuBtn.setAttribute("aria-label", label);
   }
@@ -66,6 +69,8 @@
       for (var k = 0; k < pairs.length; k++) {
         var parts = pairs[k].split(":");
         if (parts.length !== 2) continue;
+        // R-09: only harmless attributes may be set from the dictionary
+        if (SAFE_ATTRS.indexOf(parts[0].trim()) === -1) continue;
         var v = t(parts[1].trim());
         if (v !== null) attrNodes[j].setAttribute(parts[0].trim(), v);
       }
@@ -104,7 +109,7 @@
 
   if (menuBtn && header) {
     menuBtn.addEventListener("click", function () {
-      setMenu(menuBtn.getAttribute("aria-expanded") !== "true");
+      setMenu(!isMenuOpen());
     });
 
     var navLinks = document.querySelectorAll(".site-nav a");
@@ -115,7 +120,7 @@
     }
 
     document.addEventListener("keydown", function (e) {
-      if ((e.key === "Escape" || e.key === "Esc") && menuBtn.getAttribute("aria-expanded") === "true") {
+      if ((e.key === "Escape" || e.key === "Esc") && isMenuOpen()) {
         setMenu(false);
         menuBtn.focus();
       }
