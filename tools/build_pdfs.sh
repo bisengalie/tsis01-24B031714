@@ -6,7 +6,7 @@ TMP=$(mktemp -d)
 python3 tools/csv2md.py docs/requirements.csv > "$TMP/req.md"
 python3 tools/csv2md.py docs/tests.csv > "$TMP/tests.md"
 {
-  echo "---"; echo "title: TSIS #01 Report — Vibe-Coded Personal Website"; echo "subtitle: Bissengali Yerassyl · 24B031714 · Software Engineering (CSCI2208) · Tue, 16 - 19"; echo "---"
+  echo "---"; echo "title: \"TSIS #01 Report — Vibe-Coded Personal Website\""; echo "subtitle: Bissengali Yerassyl · 24B031714 · Software Engineering (CSCI2208) · Tue, 16 - 19"; echo "---"
   for f in docs/01_requirements.md; do cat "$f"; echo; done
   echo "## Requirements table (requirements.csv)"; cat "$TMP/req.md"; echo
   for f in docs/02_content_privacy.md docs/03_design.md; do sed 's#](diagrams/#](docs/diagrams/#g' "$f"; echo; done
@@ -16,7 +16,7 @@ python3 tools/csv2md.py docs/tests.csv > "$TMP/tests.md"
   for f in docs/05_ai_review.md docs/06_deployment.md docs/07_reflection.md docs/08_checkpoints.md; do cat "$f"; echo; done
 } | sed 's#](evidence/#](docs/evidence/#g' > "$TMP/report.md"
 {
-  echo "---"; echo "title: TSIS #01 — AI Evidence"; echo "subtitle: Bissengali Yerassyl · 24B031714 · exact prompts and complete responses"; echo "---"
+  echo "---"; echo "title: \"TSIS #01 — AI Evidence\""; echo "subtitle: Bissengali Yerassyl · 24B031714 · exact prompts and complete responses"; echo "---"
   echo "# Initial prompt (docs/evidence/initial_prompt.md)"; echo; echo '```'; cat docs/evidence/initial_prompt.md; echo '```'
   for f in ai/exchange-*.md; do echo; echo "# $(basename "$f" .md)"; sed -e '1,/^---$/{/^---$/d}' "$f" | sed -e '0,/^---$/s//\n/' | sed 's/^## /## /'; echo; done
 } > "$TMP/ai.md"

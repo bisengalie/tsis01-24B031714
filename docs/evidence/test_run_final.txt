@@ -1,0 +1,23 @@
+T-01,FAIL,html lang=kk; title='Ерасыл Бисенгали — ҚБТУ студенті'; 66 texts, unchanged English: ['[[MAJOR]]', '[[SCHOOL]]']
+T-02,PASS,html lang=ru; title='Ерасыл Бисенгали — студент КБТУ'
+T-03,PASS,lang sequence ['en', 'kk', 'ru']; aria-pressed=true
+T-04,FAIL,Education University KBTU (Kazakh-British Technical University), Almaty Studying since 202
+T-05,PASS,4 subject cards with name and description
+T-06,PASS,2 external links, non-compliant: []
+T-14,PASS,sections: ['intro', 'education', 'subjects', 'activities', 'projects', 'plans', 'contact', 'privacy']
+T-15,PASS,{"cs": "utf-8", "vp": true, "t": "Yerassyl Bissengali — KBTU student"}
+T-09,FAIL,mailto present=True; phone-like pattern found=False
+T-12,PASS,{"imgNoAlt": 0, "svgNoLabel": 0, "h1": 1, "main": true, "nav": true, "btnNoName": 0}
+T-11,PASS,first focus: skip-link|#main; outline: solid 3px
+T-16,PASS,inline handlers=0; http:// refs=0; CSP meta=True
+T-20,PASS,total 43254 bytes; external requests: 0
+T-13,FAIL,81 keys per language; missing kk=0 ru=0; empty/placeholder=['kk.edu_major', 'kk.edu_school', 'ru.edu_major', 'ru.edu_school', 'en.edu_major']
+T-10,PASS,after reload html lang=ru
+T-17,PASS,404.html status 200; link home=True
+T-21,PASS,console errors: []
+T-07,PASS,375px: horizontal scroll=False; menu visible=True; lang buttons visible=True
+T-08,PASS,aria-expanded open=true after click=false; projects top=140px
+T-18,PASS,375px horizontal scroll per language: {'kk': False, 'en': False}
+T-19,PASS,320/768/1920 px x kk/ru/en horizontal scroll: none
+T-22-firefox,SKIP,BrowserType.launch: Executable doesn't exist at /opt/pw-browsers/firefox-1543/fi
+T-22-webkit,SKIP,BrowserType.launch: Executable doesn't exist at /opt/pw-browsers/webkit-2359/pw_

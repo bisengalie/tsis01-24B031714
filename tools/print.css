@@ -4,7 +4,7 @@ h1 { font-size: 17pt; color: #0b5e5e; border-bottom: 2px solid #0b5e5e; padding-
 header h1.title { page-break-before: avoid; border: 0; font-size: 22pt; }
 h2 { font-size: 13pt; color: #0b5e5e; } h3 { font-size: 11pt; }
 table { border-collapse: collapse; width: 100%; font-size: 8.5pt; margin: 6px 0; page-break-inside: auto; }
-th, td { border: 1px solid #bbb; padding: 3px 5px; vertical-align: top; word-break: break-word; }
+th, td { border: 1px solid #bbb; padding: 3px 5px; vertical-align: top; overflow-wrap: break-word; }
 th { background: #e8f3f3; }
 pre, code { font-family: "DejaVu Sans Mono", monospace; font-size: 8pt; white-space: pre-wrap; word-break: break-word; }
 pre { background: #f5f5f5; padding: 6px; border: 1px solid #ddd; }
