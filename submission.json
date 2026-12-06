@@ -1,11 +1,11 @@
 {
-  "student_id": "",
-  "full_name": "",
-  "group": "",
-  "site_url": "https://",
+  "student_id": "24B031714",
+  "full_name": "Bissengali Yerassyl",
+  "group": "Tue, 16 - 19",
+  "site_url": "https://yerassyl.free.nf",
   "repo_url": "https://github.com/",
   "release_tag": "v1.0",
-  "vibe_platform": "",
+  "vibe_platform": "Claude",
   "vibe_project_url": "",
   "languages": [
     "kk",
@@ -13,5 +13,10 @@
     "en"
   ],
   "has_auth": false,
-  "known_limitations": []
+  "known_limitations": [
+    "Single page: languages share one URL (no per-language URLs)",
+    "Without JavaScript only the English fallback is shown",
+    "HSTS and frame-ancestors headers not set (free InfinityFree hosting); CSP via meta tag",
+    "Automated tests run in Chrome only; other browsers checked manually"
+  ]
 }

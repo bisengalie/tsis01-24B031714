@@ -3,14 +3,14 @@
 ## Hosting platforms (all must use HTTPS)
 | Platform | Use | URL | HTTPS |
 | --- | --- | --- | --- |
-| InfinityFree (free plan, free subdomain) | Website hosting | {{SITE}} | yes – free SSL certificate |
+| InfinityFree (free plan, free subdomain) | Website hosting | https://yerassyl.free.nf | yes – free SSL certificate |
 | GitHub | Public source repository | https://github.com/{{GH}}/tsis01-24B031714 | yes |
 | Claude (Anthropic) | Vibe-coding platform (no public project link) | https://claude.ai | yes |
 
 No host, domain or subscription was bought.
 
 ## Public URL
-{{SITE}}
+https://yerassyl.free.nf
 
 ## Release tag
 `v1.0` – the final commit SHA is given in the submission form (`git rev-parse v1.0`).

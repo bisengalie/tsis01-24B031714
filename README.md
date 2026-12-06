@@ -7,7 +7,7 @@ Vibe-coded, three-language (Kazakh / Russian / English) personal website with a 
 - Course: Software Engineering (CSCI2208) · Group: Tue, 16 - 19
 
 ## Links
-- Website (HTTPS): {{SITE}}
+- Website (HTTPS): https://yerassyl.free.nf
 - Repository: https://github.com/{{GH}}/tsis01-24B031714
 - Release: tag `v1.0`
 - Vibe-coding platform: Claude (Anthropic) – model Claude Opus 5.5 (no public share link)
@@ -23,7 +23,7 @@ Vibe-coded, three-language (Kazakh / Russian / English) personal website with a 
 python3 -m http.server 8765 -d src            # then open http://127.0.0.1:8765/
 pip install playwright                         # once
 python3 tests/site_check.py                    # automated checks on local copy
-python3 tests/site_check.py {{SITE}}/          # (optional) against deployed site
+python3 tests/site_check.py https://yerassyl.free.nf/          # (optional) against deployed site
 bash tools/build_pdfs.sh                       # rebuild submission PDFs from docs/
 ```
 Deployment: upload the contents of `src/` (including `.htaccess`) into `htdocs/` of the InfinityFree account (File Manager or FTP).
