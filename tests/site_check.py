@@ -57,7 +57,7 @@ with sync_playwright() as p:
     edu = page.inner_text('[data-section="education"]')
     rec("T-04", "KBTU" in edu and "[[" not in edu, edu.replace("\n", " ")[:90])
     # T-05 subjects
-    n = page.evaluate("""()=>[...document.querySelectorAll('[data-section="subjects"] article')].filter(a=>a.querySelector('h3')&&a.querySelector('p')&&a.querySelector('p').textContent.trim().length>20).length""")
+    n = page.evaluate("""()=>[...document.querySelectorAll('[data-section="subjects"] .card')].filter(a=>a.querySelector('h3')&&a.querySelector('p')&&a.querySelector('p').textContent.trim().length>20).length""")
     rec("T-05", n >= 4, f"{n} subject cards with name and description")
     # T-06 external links
     bad = page.evaluate("""()=>[...document.querySelectorAll('a[href^="http"]')].filter(a=>!a.href.startsWith('https://')||a.target!=='_blank'||!(a.rel||'').includes('noopener')).map(a=>a.href)""")
@@ -81,6 +81,7 @@ with sync_playwright() as p:
       btnNoName:[...document.querySelectorAll('button')].filter(b=>!(b.textContent.trim()||b.getAttribute('aria-label'))).length})""")
     rec("T-12", a11y["imgNoAlt"] == 0 and a11y["svgNoLabel"] == 0 and a11y["h1"] == 1 and a11y["main"] and a11y["nav"] and a11y["btnNoName"] == 0, json.dumps(a11y))
     # T-11 keyboard
+    page.reload(); page.wait_for_load_state("networkidle")
     page.keyboard.press("Tab")
     first = page.evaluate("document.activeElement.className + '|' + document.activeElement.getAttribute('href')")
     outline = page.evaluate("getComputedStyle(document.activeElement).outlineStyle + ' ' + getComputedStyle(document.activeElement).outlineWidth")
