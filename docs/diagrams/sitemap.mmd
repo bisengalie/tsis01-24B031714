@@ -1,0 +1,12 @@
+%% Sitemap of the personal website (single page + 404)
+flowchart TD
+  H["index.html (header: nav + KK/RU/EN)"] --> I["#intro"]
+  H --> E["#education"]
+  H --> S["#subjects"]
+  H --> A["#activities"]
+  H --> P["#projects"]
+  H --> PL["#plans"]
+  H --> C["#contact"]
+  H --> PR["#privacy"]
+  P -.->|external, HTTPS, new tab| GH["GitHub repository"]
+  X["404.html"] -->|link back| H

@@ -1,0 +1,31 @@
+%% Component diagram (as Mermaid class diagram)
+classDiagram
+  class IndexHtml {
+    +header nav
+    +section[data-section] x8
+    +data-i18n keys
+  }
+  class StyleCss {
+    +layout and responsive rules
+    +focus and reduced motion
+  }
+  class I18nJs {
+    +I18N.kk
+    +I18N.ru
+    +I18N.en
+  }
+  class MainJs {
+    +detectLanguage()
+    +applyLanguage(lang)
+    +toggleMenu()
+    +revealOnScroll()
+  }
+  class Browser {
+    +localStorage lang
+  }
+  IndexHtml --> StyleCss : link
+  IndexHtml --> MainJs : script defer
+  IndexHtml --> I18nJs : script defer
+  MainJs --> I18nJs : reads texts
+  MainJs --> IndexHtml : updates DOM
+  MainJs --> Browser : saves language

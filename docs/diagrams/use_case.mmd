@@ -1,0 +1,18 @@
+%% Sequence diagram: visitor switches language (FR-01, FR-09, AC-01, AC-02, AC-09)
+sequenceDiagram
+  actor V as Visitor
+  participant B as Browser (index.html)
+  participant M as main.js
+  participant D as i18n.js (window.I18N)
+  participant L as localStorage
+  V->>B: open page
+  B->>M: DOMContentLoaded
+  M->>L: getItem("lang") (try/catch)
+  L-->>M: "ru" or null
+  M->>D: I18N[lang]
+  M->>B: fill [data-i18n], title, meta, html lang
+  V->>B: click button data-testid="lang-kk"
+  B->>M: click event
+  M->>D: I18N.kk
+  M->>B: update texts, html lang="kk", aria-pressed
+  M->>L: setItem("lang","kk")
