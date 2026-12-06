@@ -1,1 +1,36 @@
 id,type,parent,text,priority,iteration
+FR-01,FR,,Visitor can switch language between Kazakh Russian and English on every main page,high,1
+FR-02,FR,,Home section shows a short introduction of the student,high,1
+FR-03,FR,,Education section shows KBTU the major and the previous high school,high,1
+FR-04,FR,,Subjects section lists completed subjects with short accurate descriptions,high,1
+FR-05,FR,,Activities section shows hobbies achievements and extracurricular activities,medium,1
+FR-06,FR,,Projects section shows projects or evidence of skills with links only when safe,medium,1
+FR-07,FR,,Plans section describes future study and career plans,medium,1
+FR-08,FR,,Contact section gives a contact method and a short privacy statement,high,1
+FR-09,FR,,Selected language is remembered between visits and html lang attribute follows it,medium,2
+FR-10,FR,,Navigation menu links to every section and collapses into a menu button on mobile,high,2
+NFR-01,NFR,,Responsiveness: layout works from 320 px to 1920 px with no horizontal scrolling at 375 px,high,1
+NFR-02,NFR,,Accessibility: semantic landmarks alt text keyboard focus visible and colour contrast at least 4.5:1,high,2
+NFR-03,NFR,,Privacy: no phone number home address grades documents or private photos are published,high,1
+NFR-04,NFR,,Security: site and all assets served over HTTPS with no secrets in the repository and no inline event handlers,high,2
+NFR-05,NFR,,Performance: no external requests and total page weight under 200 KB,medium,2
+NFR-06,NFR,,Maintainability: all texts stored in one translation file separate from HTML and CSS,medium,1
+NFR-07,NFR,,Usability: UTF-8 encoding meaningful title per language and Kazakh letters render correctly,high,1
+US-01,US,FR-01,As a visitor I want to read the site in Kazakh Russian or English so that I understand it in my language,high,1
+AC-01,AC,US-01,"Given the home page, When I press KK RU or EN, Then all visible texts and the page title change to that language",high,1
+AC-02,AC,US-01,"Given a language is selected, When I check the html element, Then its lang attribute is kk ru or en",high,1
+US-02,US,FR-03,As a recruiter I want to see the education of the student so that I know where he studies,high,1
+AC-03,AC,US-02,"Given the site, When I open the Education section, Then I see KBTU the major and the previous school",high,1
+US-03,US,FR-04,As a teacher I want to see completed subjects so that I can understand the learning path,medium,1
+AC-04,AC,US-03,"Given the site, When I open the Subjects section, Then each subject has a name and a short description",medium,1
+US-04,US,FR-06,As a visitor I want to see projects so that I can judge the student's skills,medium,1
+AC-05,AC,US-04,"Given the Projects section, When I click a project link, Then it opens over HTTPS in a new tab",medium,1
+US-05,US,FR-10,As a mobile user I want a compact menu so that I can navigate on a small screen,high,2
+AC-06,AC,US-05,"Given a 375 px wide screen, When I open the page, Then there is no horizontal scroll and a menu button is shown",high,2
+AC-07,AC,US-05,"Given the mobile menu is open, When I tap a section link, Then the page scrolls to it and the menu closes",medium,2
+US-06,US,FR-08,As a visitor I want to contact the student safely so that I do not need his private data,high,1
+AC-08,AC,US-06,"Given the Contact section, When I read it, Then I see a public contact link and a privacy statement and no phone or address",high,1
+US-07,US,FR-09,As a returning visitor I want my language to be remembered so that I do not switch it again,low,2
+AC-09,AC,US-07,"Given I chose RU, When I reload the page, Then the page opens in Russian",low,2
+US-08,US,NFR-02,As a keyboard user I want to navigate without a mouse so that the site is accessible,medium,2
+AC-10,AC,US-08,"Given the page, When I press Tab, Then a skip link and visible focus outlines appear and all controls are reachable",medium,2
