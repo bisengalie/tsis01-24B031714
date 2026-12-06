@@ -8,7 +8,7 @@ Vibe-coded, three-language (Kazakh / Russian / English) personal website with a 
 
 ## Links
 - Website (HTTPS): https://yerassyl.free.nf
-- Repository: https://github.com/{{GH}}/tsis01-24B031714
+- Repository: https://github.com/bisengalie/tsis01-24B031714
 - Release: tag `v1.0`
 - Vibe-coding platform: Claude (Anthropic) – model Claude Opus 5.5 (no public share link)
 

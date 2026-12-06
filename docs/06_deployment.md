@@ -4,7 +4,7 @@
 | Platform | Use | URL | HTTPS |
 | --- | --- | --- | --- |
 | InfinityFree (free plan, free subdomain) | Website hosting | https://yerassyl.free.nf | yes – free SSL certificate |
-| GitHub | Public source repository | https://github.com/{{GH}}/tsis01-24B031714 | yes |
+| GitHub | Public source repository | https://github.com/bisengalie/tsis01-24B031714 | yes |
 | Claude (Anthropic) | Vibe-coding platform (no public project link) | https://claude.ai | yes |
 
 No host, domain or subscription was bought.

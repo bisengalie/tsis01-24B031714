@@ -1,2 +1,4 @@
-Repository: https://github.com/
-Vibe platform project: https://
+Repository: https://github.com/bisengalie/tsis01-24B031714
+Vibe platform project: none (Claude conversation, no public share link)
+Vibe platform: Claude (Anthropic), model Claude Opus 5.5
+Release tag: v1.0
